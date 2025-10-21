@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Utility Functions</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #4e73df;
+        }
+        h1 {
+            color: #2e59d9;
+            margin-bottom: 10px;
+        }
+        .section {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .section h2 {
+            color: #4e73df;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        .function-group {
+            margin-bottom: 25px;
+        }
+        .function-group h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        .function {
+            background: #f8f9fc;
+            border-left: 4px solid #4e73df;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 0 5px 5px 0;
+        }
+        .function h4 {
+            margin-top: 0;
+            color: #2e59d9;
+        }
+        .code {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 12px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+        }
+        .example {
+            background: #e8f4ff;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 8px;
+            background: #e6ffec;
+            border-radius: 4px;
+            color: #22543d;
+        }
+        .input-group {
+            margin: 10px 0;
+        }
+        input, button {
+            padding: 8px 12px;
+            margin-right: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background: #4e73df;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+        button:hover {
+            background: #2e59d9;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>JavaScript Utility Functions</h1>
+        <p>A collection of common string, array, and mathematical functions</p>
+    </header>
+
+    <main>
+        <section class="section">
+            <h2>String Manipulation Functions</h2>
+            
+            <div class="function-group">
+                <div class="function">
+                    <h4>Reverse a String</h4>
+                    <div class="code">
+                        function reverseString(str) {<br>
+                        &nbsp;&nbsp;return str.split('').reverse().join('');<br>
+                        }
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="reverseInput" placeholder="Enter a string">
+                        <button onclick="reverseString()">Reverse</button>
+                    </div>
+                    <div id="reverseResult" class="result" style="display:none;"></div>
+                </div>
+                
+                <div class="function">
+                    <h4>Count Characters</h4>
+                    <div class="code">
+                        function countCharacters(str) {<br>
+                        &nbsp;&nbsp;return str.length;<br>
+                        }
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="countInput" placeholder="Enter a string">
+                        <button onclick="countCharacters()">Count</button>
+                    </div>
+                    <div id="countResult" class="result" style="display:none;"></div>
+                </div>
+                
+                <div class="function">
+                    <h4>Capitalize Words</h4>
+                    <div class="code">
+                        function capitalizeWords(str) {<br>
+                        &nbsp;&nbsp;return str.replace(/\b\w/g, l => l.toUpperCase());<br>
+                        }
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="capitalizeInput" placeholder="Enter a sentence">
+                        <button onclick="capitalizeWords()">Capitalize</button>
+                    </div>
+                    <div id="capitalizeResult" class="result" style="display:none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Array Functions</h2>
+            
+            <div class="function-group">
+                <div class="function">
+                    <h4>Find Maximum Value</h4>
+                    <div class="code">
+                        function findMax(arr) {<br>
+                        &nbsp;&nbsp;return Math.max(...arr);<br>
+                        }
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="maxInput" placeholder="Enter numbers separated by commas">
+                        <button onclick="findMax()">Find Max</button>
+                    </div>
+                    <div id="maxResult" class="result" style="display:none;"></div>
+                </div>
+                
+                <div class="function">
+                    <h4>Find Minimum Value</h4>
+                    <div class="code">
+                        function findMin(arr) {<br>
+                        &nbsp;&nbsp;return Math.min(...arr);<br>
+                        }
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="minInput" placeholder="Enter numbers separated by commas">
+                        <button onclick="findMin()">Find Min</button>
+                    </div>
+                    <div id="minResult" class="result" style="display:none;"></div>
+                </div>
+                
+                <div class="function">
+                    <h4>Sum of Array</h4>
+                    <div class="code">
+                        function sumArray(arr) {<br>
+                        &nbsp;&nbsp;return arr.reduce((sum, num) => sum + num, 0);<br>
+                        }
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="sumInput" placeholder="Enter numbers separated by commas">
+                        <button onclick="sumArray()">Calculate Sum</button>
+                    </div>
+                    <div id="sumResult" class="result" style="display:none;"></div>
+                </div>
+                
+                <div class="function">
+                    <h4>Filter Array</h4>
+                    <div class="code">
+                        function filterArray(arr, condition) {<br>
+                        &nbsp;&nbsp;return arr.filter(condition);<br>
+                        }
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="filterInput" placeholder="Enter numbers separated by commas">
+                        <select id="filterCondition">
+                            <option value="even">Even Numbers</option>
+                            <option value="odd">Odd Numbers</option>
+                            <option value="positive">Positive Numbers</option>
+                            <option value="negative">Negative Numbers</option>
+                        </select>
+                        <button onclick="filterArray()">Filter</button>
+                    </div>
+                    <div id="filterResult" class="result" style="display:none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Mathematical Functions</h2>
+            
+            <div class="function-group">
+                <div class="function">
+                    <h4>Factorial</h4>
+                    <div class="code">
+                        function factorial(n) {<br>
+                        &nbsp;&nbsp;if (n < 0) return undefined;<br>
+                        &nbsp;&nbsp;if (n === 0 || n === 1) return 1;<br>
+                        &nbsp;&nbsp;return n * factorial(n - 1);<br>
+                        }
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="factorialInput" placeholder="Enter a number">
+                        <button onclick="factorial()">Calculate</button>
+                    </div>
+                    <div id="factorialResult" class="result" style="display:none;"></div>
+                </div>
+                
+                <div class="function">
+                    <h4>Prime Number Check</h4>
+                    <div class="code">
+                        function isPrime(n) {<br>
+                        &nbsp;&nbsp;if (n <= 1) return false;<br>
+                        &nbsp;&nbsp;if (n <= 3) return true;<br>
+                        &nbsp;&nbsp;if (n % 2 === 0 || n % 3 === 0) return false;<br>
+                        &nbsp;&nbsp;for (let i = 5; i * i <= n; i += 6) {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;if (n % i === 0 || n % (i + 2) === 0) return false;<br>
+                        &nbsp;&nbsp;}<br>
+                        &nbsp;&nbsp;return true;<br>
+                        }
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="primeInput" placeholder="Enter a number">
+                        <button onclick="isPrime()">Check Prime</button>
+                    </div>
+                    <div id="primeResult" class="result" style="display:none;"></div>
+                </div>
+                
+                <div class="function">
+                    <h4>Fibonacci Sequence</h4>
+                    <div class="code">
+                        function fibonacci(n) {<br>
+                        &nbsp;&nbsp;const sequence = [];<br>
+                        &nbsp;&nbsp;if (n <= 0) return sequence;<br>
+                        &nbsp;&nbsp;if (n >= 1) sequence.push(0);<br>
+                        &nbsp;&nbsp;if (n >= 2) sequence.push(1);<br>
+                        &nbsp;&nbsp;for (let i = 2; i < n; i++) {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;sequence.push(sequence[i-1] + sequence[i-2]);<br>
+                        &nbsp;&nbsp;}<br>
+                        &nbsp;&nbsp;return sequence;<br>
+                        }
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="fibInput" placeholder="Number of terms">
+                        <button onclick="fibonacci()">Generate</button>
+                    </div>
+                    <div id="fibResult" class="result" style="display:none;"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>JavaScript Utility Functions | Created with HTML, CSS, and JavaScript</p>
+    </footer>
+
+    <script>
+        // String Manipulation Functions
+        function reverseString() {
+            const input = document.getElementById('reverseInput').value;
+            const result = input.split('').reverse().join('');
+            document.getElementById('reverseResult').textContent = `Reversed: ${result}`;
+            document.getElementById('reverseResult').style.display = 'block';
+        }
+
+        function countCharacters() {
+            const input = document.getElementById('countInput').value;
+            const result = input.length;
+            document.getElementById('countResult').textContent = `Character count: ${result}`;
+            document.getElementById('countResult').style.display = 'block';
+        }
+
+        function capitalizeWords() {
+            const input = document.getElementById('capitalizeInput').value;
+            const result = input.replace(/\b\w/g, l => l.toUpperCase());
+            document.getElementById('capitalizeResult').textContent = `Capitalized: ${result}`;
+            document.getElementById('capitalizeResult').style.display = 'block';
+        }
+
+        // Array Functions
+        function findMax() {
+            const input = document.getElementById('maxInput').value;
+            const arr = input.split(',').map(Number);
+            const result = Math.max(...arr);
+            document.getElementById('maxResult').textContent = `Maximum: ${result}`;
+            document.getElementById('maxResult').style.display = 'block';
+        }
+
+        function findMin() {
+            const input = document.getElementById('minInput').value;
+            const arr = input.split(',').map(Number);
+            const result = Math.min(...arr);
+            document.getElementById('minResult').textContent = `Minimum: ${result}`;
+            document.getElementById('minResult').style.display = 'block';
+        }
+
+        function sumArray() {
+            const input = document.getElementById('sumInput').value;
+            const arr = input.split(',').map(Number);
+            const result = arr.reduce((sum, num) => sum + num, 0);
+            document.getElementById('sumResult').textContent = `Sum: ${result}`;
+            document.getElementById('sumResult').style.display = 'block';
+        }
+
+        function filterArray() {
+            const input = document.getElementById('filterInput').value;
+            const condition = document.getElementById('filterCondition').value;
+            const arr = input.split(',').map(Number);
+            
+            let result;
+            if (condition === 'even') {
+                result = arr.filter(num => num % 2 === 0);
+            } else if (condition === 'odd') {
+                result = arr.filter(num => num % 2 !== 0);
+            } else if (condition === 'positive') {
+                result = arr.filter(num => num > 0);
+            } else if (condition === 'negative') {
+                result = arr.filter(num => num < 0);
+            }
+            
+            document.getElementById('filterResult').textContent = `Filtered: [${result.join(', ')}]`;
+            document.getElementById('filterResult').style.display = 'block';
+        }
+
+        // Mathematical Functions
+        function factorial() {
+            const input = parseInt(document.getElementById('factorialInput').value);
+            if (input < 0) {
+                document.getElementById('factorialResult').textContent = 'Factorial is not defined for negative numbers';
+            } else {
+                let result = 1;
+                for (let i = 2; i <= input; i++) {
+                    result *= i;
+                }
+                document.getElementById('factorialResult').textContent = `${input}! = ${result}`;
+            }
+            document.getElementById('factorialResult').style.display = 'block';
+        }
+
+        function isPrime() {
+            const input = parseInt(document.getElementById('primeInput').value);
+            let result = true;
+            
+            if (input <= 1) result = false;
+            else if (input <= 3) result = true;
+            else if (input % 2 === 0 || input % 3 === 0) result = false;
+            else {
+                for (let i = 5; i * i <= input; i += 6) {
+                    if (input % i === 0 || input % (i + 2) === 0) {
+                        result = false;
+                        break;
+                    }
+                }
+            }
+            
+            document.getElementById('primeResult').textContent = `${input} is ${result ? '' : 'not '}a prime number`;
+            document.getElementById('primeResult').style.display = 'block';
+        }
+
+        function fibonacci() {
+            const input = parseInt(document.getElementById('fibInput').value);
+            const sequence = [];
+            
+            if (input <= 0) {
+                // Return empty array
+            } else if (input >= 1) {
+                sequence.push(0);
+            } else if (input >= 2) {
+                sequence.push(0, 1);
+            } else {
+                sequence.push(0, 1);
+                for (let i = 2; i < input; i++) {
+                    sequence.push(sequence[i-1] + sequence[i-2]);
+                }
+            }
+            
+            document.getElementById('fibResult').textContent = `Fibonacci sequence: [${sequence.join(', ')}]`;
+            document.getElementById('fibResult').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
+
